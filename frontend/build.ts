@@ -18,6 +18,9 @@ const publicEnv = Object.fromEntries(
     return [`process.env.${name}`, JSON.stringify(value)];
   }),
 );
+publicEnv["process.env.BUN_PUBLIC_BACKEND_URL"] = JSON.stringify(
+  process.env.BUN_PUBLIC_BACKEND_URL ?? "http://localhost:3001",
+);
 
 const entrypoints = [...new Bun.Glob("src/**/*.html").scanSync()];
 
