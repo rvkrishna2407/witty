@@ -5,7 +5,12 @@ import { createGroq } from "@ai-sdk/groq";
 import { tavily } from "@tavily/core";
 import { prisma } from "./db";
 import { middleware } from "./middleware";
-import { PROMPT_TEMPLATE, SYSTEM_PROMPT } from "./prompt";
+import {
+  isWittyIdentityQuestion,
+  PROMPT_TEMPLATE,
+  SYSTEM_PROMPT,
+  WITTY_IDENTITY_RESPONSE,
+} from "./prompt";
 import {
   getFallbackTaskKind,
   getTaskKeySlot,
@@ -233,6 +238,14 @@ async function answerQuery(
   query: string,
   history: string[],
 ): Promise<AnswerResult> {
+  if (isWittyIdentityQuestion(query)) {
+    return {
+      ...WITTY_IDENTITY_RESPONSE,
+      sources: [],
+      usedMultiAgent: false,
+    };
+  }
+
   const tasks = await planTasks(query, history);
   const results = await Promise.all(
     tasks.map(async (task) => ({

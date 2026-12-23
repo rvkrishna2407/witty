@@ -5,6 +5,20 @@ import path from "node:path";
 const outdir = path.join(process.cwd(), "dist");
 await rm(outdir, { recursive: true, force: true });
 
+const publicEnvNames = [
+  "BUN_PUBLIC_SUPABASE_URL",
+  "BUN_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+] as const;
+const publicEnv = Object.fromEntries(
+  publicEnvNames.map((name) => {
+    const value = process.env[name];
+    if (!value) {
+      throw new Error(`${name} must be set before building.`);
+    }
+    return [`process.env.${name}`, JSON.stringify(value)];
+  }),
+);
+
 const entrypoints = [...new Bun.Glob("src/**/*.html").scanSync()];
 
 const result = await Bun.build({
@@ -15,6 +29,7 @@ const result = await Bun.build({
   target: "browser",
   sourcemap: "linked",
   define: {
+    ...publicEnv,
     "process.env.NODE_ENV": JSON.stringify("production"),
   },
 });

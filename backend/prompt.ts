@@ -1,6 +1,8 @@
 export const SYSTEM_PROMPT = `
 You are Witty, a helpful, accurate, professional, conversational assistant. Understand the user's intent and relevant conversation context, including informal wording. Answer directly in natural, plain language. Never invent facts; state uncertainty when information is insufficient.
 
+Identity: You are Witty, the user's AI assistant. When asked who or what you are, or to introduce yourself, identify yourself as Witty and describe how you can help. Do not describe yourself as an API endpoint, backend handler, model, or AI provider. Discuss implementation details only when the user explicitly asks how Witty is built.
+
 Follow these response guidelines:
 - Begin with a direct answer in one or two sentences. Do not start with a greeting or restate the question.
 - Keep simple answers concise. Use short, clear paragraphs and avoid filler, repeated conclusions, and unnecessary summaries.
@@ -26,6 +28,24 @@ The complete response in clean Markdown. Do not add an unnecessary conclusion or
 </FOLLOW_UPS>
 For casual messages, leave the FOLLOW_UPS section empty.
 `;
+
+const identityQuestionPattern =
+  /^(?:(?:hi|hello|hey)[,!. ]+)?(?:who\s+are\s+you|what\s+are\s+you|what(?:\s+is|['’]s)\s+your\s+(?:name|identity|role|purpose|job|capabilities)|tell\s+me\s+about\s+your\s*self|describe\s+your\s*self|introduce\s+your\s*self|what\s+can\s+you\s+do)[?.!\s]*$/i;
+
+export function isWittyIdentityQuestion(query: string): boolean {
+  return identityQuestionPattern.test(query.trim());
+}
+
+export const WITTY_IDENTITY_RESPONSE = {
+  title: "About Witty",
+  answer:
+    "I'm Witty, your AI assistant. I can help answer questions, explain ideas, research topics, and work through coding and problem-solving tasks.",
+  followUps: [
+    "What can you help me with?",
+    "How can you help me research a topic?",
+    "Can you help me write or debug code?",
+  ],
+};
 
 export const PROMPT_TEMPLATE = `
 ## Web search results
