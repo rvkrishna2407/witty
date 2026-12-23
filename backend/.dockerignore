@@ -1,0 +1,10 @@
+.env*
+.git
+.agents
+.claude
+.cursor
+.devin
+.windsurf
+node_modules
+generated/prisma
+package-lock.json
