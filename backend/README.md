@@ -16,6 +16,8 @@ different project.
 Enable Google and GitHub sign-in in the Supabase project's Authentication
 providers. The browser only needs the Supabase URL and publishable key; keep
 `SUPABASE_API_SECRET` and all AI/search keys on the backend.
+`FRONTEND_ORIGIN` accepts comma-separated origins; localhost and the production
+Vercel app are allowed by default.
 
 ## Run
 

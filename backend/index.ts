@@ -57,8 +57,11 @@ function getUpstreamStatus(error: unknown): number | undefined {
 }
 
 const app = express();
-const allowedOrigins = (process.env.FRONTEND_ORIGIN ?? "http://localhost:3000")
-  .split(",")
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://witty-frontend-delta.vercel.app",
+  ...(process.env.FRONTEND_ORIGIN ?? "").split(","),
+]
   .map((origin) => origin.trim())
   .filter(Boolean);
 

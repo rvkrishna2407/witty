@@ -15,11 +15,29 @@ const publicEnv = Object.fromEntries(
     if (!value) {
       throw new Error(`${name} must be set before building.`);
     }
+    if (name === "BUN_PUBLIC_SUPABASE_URL") {
+      let url: URL;
+      try {
+        url = new URL(value);
+      } catch {
+        throw new Error(
+          "BUN_PUBLIC_SUPABASE_URL must be a valid Supabase project URL.",
+        );
+      }
+      if (url.protocol !== "https:" || !url.hostname.endsWith(".supabase.co")) {
+        throw new Error(
+          "BUN_PUBLIC_SUPABASE_URL must point to your Supabase project, not the backend service.",
+        );
+      }
+    }
     return [`process.env.${name}`, JSON.stringify(value)];
   }),
 );
 publicEnv["process.env.BUN_PUBLIC_BACKEND_URL"] = JSON.stringify(
-  process.env.BUN_PUBLIC_BACKEND_URL ?? "http://localhost:3001",
+  process.env.BUN_PUBLIC_BACKEND_URL ??
+    (process.env.VERCEL === "1"
+      ? "https://witty-2r1x.onrender.com"
+      : "http://localhost:3001"),
 );
 
 const entrypoints = [...new Bun.Glob("src/**/*.html").scanSync()];
