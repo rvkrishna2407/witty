@@ -1131,64 +1131,53 @@ textarea:focus-visible {
 
 .auth-page {
   background:
-    radial-gradient(ellipse at 50% 50%, #18191d 0, transparent 52%),
+    radial-gradient(ellipse at 50% 42%, rgb(46 57 78 / 42%) 0, transparent 54%),
+    radial-gradient(ellipse at 12% 90%, rgb(29 50 48 / 24%) 0, transparent 42%),
     #111214;
 }
 
 .auth-card {
-  width: min(100%, 340px);
-  padding: 30px;
-  border-color: #26272c;
-  border-radius: 14px;
-  background: #191a1f;
-  box-shadow: none;
-}
-
-.brand-lockup {
-  display: grid;
-  justify-items: center;
-  gap: 7px;
-  color: #e7e8eb;
-  font-size: 20px;
-}
-
-.brand-lockup .brand-mark {
-  font-size: 12px;
+  width: min(100%, 410px);
+  padding: 42px;
+  border-color: rgb(255 255 255 / 9%);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgb(31 33 40 / 98%), rgb(23 24 29 / 98%));
+  box-shadow: 0 28px 90px rgb(0 0 0 / 34%), 0 1px 0 rgb(255 255 255 / 4%) inset;
 }
 
 .auth-copy {
-  margin: 10px 0 25px;
+  margin: 0 0 30px;
   text-align: center;
 }
 
 .auth-copy h1 {
-  font-size: 22px;
-  font-weight: 550;
-  letter-spacing: -0.035em;
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -0.045em;
 }
 
 .auth-copy > p:last-child {
-  margin-top: 9px;
-  color: #9699a3;
-  font-size: 12px;
-  line-height: 1.5;
+  margin-top: 10px;
+  color: #a6a9b3;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .auth-actions {
-  gap: 8px;
+  gap: 12px;
 }
 
 .oauth-button {
-  min-height: 42px;
+  min-height: 50px;
   justify-content: center;
-  gap: 9px;
-  padding: 0 12px;
-  border-color: #2a2b31;
-  border-radius: 8px;
+  gap: 11px;
+  padding: 0 16px;
+  border-color: #34363f;
+  border-radius: 11px;
   color: #e9e9ee;
-  background: #25262b;
-  font-size: 12px;
-  font-weight: 500;
+  background: #25272e;
+  font-size: 14px;
+  font-weight: 550;
 }
 
 .oauth-button > span {
@@ -1197,15 +1186,15 @@ textarea:focus-visible {
 }
 
 .oauth-button-google {
-  border-color: #d7d7e0;
-  color: #202127;
-  background: #d7d7e0;
+  border-color: #e6e8ee;
+  color: #23252b;
+  background: #f0f1f5;
 }
 
 .oauth-button:hover:not(:disabled) {
   transform: translateY(-1px);
-  border-color: #8d99be;
-  box-shadow: none;
+  border-color: #8c9bc2;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 20%);
 }
 
 .github-mark {

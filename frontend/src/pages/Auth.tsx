@@ -32,13 +32,6 @@ export default function Auth({ initialError }: AuthProps) {
   return (
     <main className="auth-page">
       <section className="auth-card" aria-labelledby="auth-title">
-        <div className="brand-lockup">
-          <span className="brand-mark">
-            &lt;/&gt;
-          </span>
-          <span>Witty</span>
-        </div>
-
         <div className="auth-copy">
           <h1 id="auth-title">Witty</h1>
           <p>Clear answers for curious minds.</p>
@@ -78,7 +71,6 @@ export default function Auth({ initialError }: AuthProps) {
             {error}
           </p>
         )}
-
       </section>
     </main>
   );
